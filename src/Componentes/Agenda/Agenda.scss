@@ -1,0 +1,48 @@
+.agenda-section {
+  background-color: #f8f9fa;
+  padding: 60px 20px;
+
+  h2 {
+    color: #3f51b5; // Azul índigo
+    font-weight: 700;
+  }
+
+  .agenda-form {
+    max-width: 500px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+    }
+
+    .btn-success {
+      background-color: #c0f500; // Verde lima
+      border: none;
+      font-weight: bold;
+      color: #000;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #a0da00;
+      }
+    }
+  }
+
+  ul.list-group {
+    margin-top: 20px;
+
+    .list-group-item {
+      border-radius: 10px;
+      border: 1px solid #dee2e6;
+    }
+  }
+}

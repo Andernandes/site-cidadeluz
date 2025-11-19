@@ -1,0 +1,37 @@
+@import '../Navbar/Navbar.scss';
+
+.banner {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('https://www.pernambucocultural.com/site/wp-content/uploads/2014/09/Igarassu-welcome.jpeg') center/cover no-repeat;
+  height: 100vh;
+  color: white;
+
+  h1 {
+    font-size: 9rem;
+    font-weight: bold;
+  }
+
+  // Suporte para o estilo antigo
+  .btn-lima { 
+    font-size: 1rem;
+    font-weight: bold;
+  }
+  
+  // Nova classe ocean para botões do banner
+  .btn-ocean-banner {
+    background-color: $ocean-blue-light;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 0.5rem 1.2rem;
+    transition: all 0.3s ease;
+    border: none;
+
+    &:hover {
+      background-color: darken($ocean-blue-light, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  }
+}

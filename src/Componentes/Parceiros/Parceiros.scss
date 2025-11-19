@@ -1,0 +1,35 @@
+.parceiros-section {
+  background-color: #ffffff;
+
+  h2 {
+    color: #3f51b5; // Azul índigo
+    font-weight: bold;
+  }
+
+  .texto {
+    color: #333;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+  }
+
+  .parceiro-card {
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-success {
+      background-color: #cddc39; // Verde lima
+      color: #000;
+      border: none;
+
+      &:hover {
+        background-color: #b0c32e;
+      }
+    }
+  }
+}

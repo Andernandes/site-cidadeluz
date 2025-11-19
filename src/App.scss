@@ -1,0 +1,14 @@
+// Importando as variáveis do Navbar
+@import './Componentes/Navbar/Navbar.scss';
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-weight: bold;
+  color: $cor-indigo;
+}
