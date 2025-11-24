@@ -1,11 +1,26 @@
 import React, { useEffect, useState } from "react";
 import './Carrossel.scss';
 
-function Carrossel() {
+function Carrossel({ initialImagens = null }) {
   const [imagens, setImagens] = useState([]);
+
+  // Fallback enquanto as imagens não são carregadas (evita crashes em render inicial)
+  const placeholder = [
+    {
+      src: require('./placeholder-carrossel.js').default,
+      alt: 'Carregando',
+      titulo: 'Carregando',
+      descricao: 'Aguarde enquanto carregamos as imagens.'
+    }
+  ];
+  const displayImagens = imagens && imagens.length ? imagens : placeholder;
 
   useEffect(() => {
     // Imagens para o carrossel
+    if (initialImagens !== null) {
+      setImagens(initialImagens);
+      return;
+    }
     setImagens([
       {
         src: "https://i.imgur.com/lNArQHg.jpeg",
@@ -38,7 +53,7 @@ function Carrossel() {
         descricao: "A criatividade e tradição dos artistas locais.",
       },
     ]);
-  }, []);
+  }, [initialImagens]);
 
   return (
     <div className="container my-5">
@@ -50,7 +65,7 @@ function Carrossel() {
         data-bs-interval="4000"
       >
         <div className="carousel-indicators">
-          {imagens.slice(0, 3).map((_, index) => (
+          {displayImagens.slice(0, 3).map((_, index) => (
             <button
               key={index}
               type="button"
@@ -63,7 +78,7 @@ function Carrossel() {
         </div>
 
         <div className="carousel-inner">
-          {imagens.slice(0, 3).map((img, index) => (
+          {displayImagens.slice(0, 3).map((img, index) => (
             <div key={index} className={`carousel-item ${index === 0 ? "active" : ""}`}>
               <img
                 src={img.src}
@@ -108,7 +123,7 @@ function Carrossel() {
         <div className="carousel-inner">
           <div className="carousel-item active">
             <div className="card-container">
-              {imagens.slice(0, 3).map((img, index) => (
+              {displayImagens.slice(0, 3).map((img, index) => (
                 <div key={index} className="card" style={{ width: '18rem' }}>
                   <img src={img.src} className="card-img-top" alt={img.alt} />
                   <div className="card-body">
@@ -121,7 +136,7 @@ function Carrossel() {
           </div>
           <div className="carousel-item">
             <div className="card-container">
-              {imagens.slice(-2).map((img, index) => (
+              {displayImagens.slice(-2).map((img, index) => (
                 <div key={index} className="card" style={{ width: '18rem' }}>
                   <img src={img.src} className="card-img-top" alt={img.alt} />
                   <div className="card-body">
@@ -130,13 +145,15 @@ function Carrossel() {
                   </div>
                 </div>
               ))}
-              <div className="card" style={{ width: '18rem' }}>
-                <img src={imagens[0].src} className="card-img-top" alt="Experiências" />
-                <div className="card-body">
-                  <h5 className="card-title">Experiências</h5>
-                  <p className="card-text">Momentos inesquecíveis em Igarassu.</p>
+              {displayImagens[0] ? (
+                <div className="card" style={{ width: '18rem' }}>
+                  <img src={displayImagens[0].src} className="card-img-top" alt="Experiências" />
+                  <div className="card-body">
+                    <h5 className="card-title">Experiências</h5>
+                    <p className="card-text">Momentos inesquecíveis em Igarassu.</p>
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </div>
           </div>
         </div>
